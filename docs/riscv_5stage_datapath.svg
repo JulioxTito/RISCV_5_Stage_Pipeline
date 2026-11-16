@@ -1,0 +1,327 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1350 720" width="100%" height="100%" style="background:#0d1117; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;">
+  <defs>
+    <!-- Gradients -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0e131f"/>
+      <stop offset="100%" stop-color="#161b26"/>
+    </linearGradient>
+    <linearGradient id="pipeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#388bfd" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#1f6feb" stop-opacity="0.1"/>
+    </linearGradient>
+    <linearGradient id="aluGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#238636"/>
+      <stop offset="100%" stop-color="#2ea043"/>
+    </linearGradient>
+    
+    <!-- Markers -->
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#58a6ff"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3fb950"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d29922"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#bc8cff"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f85149"/>
+    </marker>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#39c5cf"/>
+    </marker>
+    <marker id="arrow-pink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f778ba"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+
+  <!-- Background card -->
+  <rect x="15" y="15" width="1320" height="690" rx="14" fill="url(#bgGrad)" stroke="#30363d" stroke-width="1.5" filter="url(#shadow)"/>
+
+  <!-- Top Title Banner -->
+  <text x="45" y="52" fill="#f0f6fc" font-size="20" font-weight="700" letter-spacing="0.5">32-BIT 5-STAGE PIPELINED RISC-V DATAPATH &amp; HAZARD FORWARDING ARCHITECTURE</text>
+  <text x="45" y="73" fill="#8b949e" font-size="12">SystemVerilog Core • Single-Cycle CPI Hazard-Free Throughput • Dynamic RAW Bypassing &amp; Load-Use Stall Resolution</text>
+
+  <!-- Stage Column Banners -->
+  <!-- Stage 1: IF -->
+  <rect x="40" y="90" width="200" height="28" rx="6" fill="#1f6feb" fill-opacity="0.18" stroke="#388bfd" stroke-width="1"/>
+  <text x="140" y="109" fill="#58a6ff" font-size="13" font-weight="700" text-anchor="middle">1. INSTRUCTION FETCH (IF)</text>
+
+  <!-- Stage 2: ID -->
+  <rect x="285" y="90" width="245" height="28" rx="6" fill="#8957e5" fill-opacity="0.18" stroke="#bc8cff" stroke-width="1"/>
+  <text x="407" y="109" fill="#bc8cff" font-size="13" font-weight="700" text-anchor="middle">2. INSTRUCTION DECODE (ID)</text>
+
+  <!-- Stage 3: EX -->
+  <rect x="575" y="90" width="245" height="28" rx="6" fill="#238636" fill-opacity="0.18" stroke="#3fb950" stroke-width="1"/>
+  <text x="697" y="109" fill="#3fb950" font-size="13" font-weight="700" text-anchor="middle">3. EXECUTE (EX)</text>
+
+  <!-- Stage 4: MEM -->
+  <rect x="865" y="90" width="195" height="28" rx="6" fill="#9e6a03" fill-opacity="0.18" stroke="#d29922" stroke-width="1"/>
+  <text x="962" y="109" fill="#d29922" font-size="13" font-weight="700" text-anchor="middle">4. MEMORY ACCESS (MEM)</text>
+
+  <!-- Stage 5: WB -->
+  <rect x="1105" y="90" width="195" height="28" rx="6" fill="#b9387a" fill-opacity="0.18" stroke="#f778ba" stroke-width="1"/>
+  <text x="1202" y="109" fill="#f778ba" font-size="13" font-weight="700" text-anchor="middle">5. WRITEBACK (WB)</text>
+
+  <!-- ==================== PIPELINE REGISTERS ==================== -->
+  <!-- IF/ID Register -->
+  <rect x="250" y="130" width="25" height="470" rx="5" fill="#161b22" stroke="#58a6ff" stroke-width="2"/>
+  <text x="262" y="375" fill="#58a6ff" font-size="13" font-weight="700" text-anchor="middle" transform="rotate(-90 262 375)">IF / ID REGISTER</text>
+
+  <!-- ID/EX Register -->
+  <rect x="540" y="130" width="25" height="470" rx="5" fill="#161b22" stroke="#bc8cff" stroke-width="2"/>
+  <text x="552" y="375" fill="#bc8cff" font-size="13" font-weight="700" text-anchor="middle" transform="rotate(-90 552 375)">ID / EX REGISTER</text>
+
+  <!-- EX/MEM Register -->
+  <rect x="830" y="130" width="25" height="470" rx="5" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+  <text x="842" y="375" fill="#3fb950" font-size="13" font-weight="700" text-anchor="middle" transform="rotate(-90 842 375)">EX / MEM REGISTER</text>
+
+  <!-- MEM/WB Register -->
+  <rect x="1070" y="130" width="25" height="470" rx="5" fill="#161b22" stroke="#d29922" stroke-width="2"/>
+  <text x="1082" y="375" fill="#d29922" font-size="13" font-weight="700" text-anchor="middle" transform="rotate(-90 1082 375)">MEM / WB REGISTER</text>
+
+
+  <!-- ==================== STAGE 1: FETCH ==================== -->
+  <!-- PC Register -->
+  <rect x="50" y="270" width="55" height="90" rx="6" fill="#161b22" stroke="#58a6ff" stroke-width="1.8"/>
+  <text x="77" y="310" fill="#f0f6fc" font-size="13" font-weight="700" text-anchor="middle">PC</text>
+  <text x="77" y="328" fill="#8b949e" font-size="10" text-anchor="middle">32-Bit</text>
+  <text x="77" y="345" fill="#f85149" font-size="9" text-anchor="middle">pc_write</text>
+
+  <!-- PC Adder (+4) -->
+  <path d="M 125 150 L 165 170 L 165 210 L 125 230 Z" fill="#161b22" stroke="#58a6ff" stroke-width="1.8"/>
+  <text x="142" y="194" fill="#58a6ff" font-size="14" font-weight="700" text-anchor="middle">+</text>
+  <text x="110" y="170" fill="#8b949e" font-size="11">PC</text>
+  <text x="110" y="215" fill="#8b949e" font-size="11">4</text>
+
+  <!-- Instruction Memory -->
+  <rect x="135" y="270" width="95" height="120" rx="6" fill="#161b22" stroke="#58a6ff" stroke-width="1.8"/>
+  <text x="182" y="315" fill="#f0f6fc" font-size="12" font-weight="700" text-anchor="middle">Instruction</text>
+  <text x="182" y="332" fill="#f0f6fc" font-size="12" font-weight="700" text-anchor="middle">Memory</text>
+  <text x="182" y="355" fill="#8b949e" font-size="10" text-anchor="middle">32x32 ROM</text>
+  <text x="145" y="295" fill="#58a6ff" font-size="9">Addr</text>
+  <text x="215" y="295" fill="#58a6ff" font-size="9" text-anchor="end">Instr</text>
+
+  <!-- IF Wire Connections -->
+  <!-- PC to Addr & Adder -->
+  <path d="M 105 315 L 120 315 L 120 170 L 125 170" fill="none" stroke="#58a6ff" stroke-width="2"/>
+  <path d="M 120 315 L 135 315" fill="none" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="105" y1="210" x2="125" y2="210" stroke="#8b949e" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Adder out to IF/ID and PC loopback -->
+  <path d="M 165 190 L 250 190" fill="none" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M 195 190 L 195 145 L 35 145 L 35 315 L 50 315" fill="none" stroke="#58a6ff" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="110" y="140" fill="#8b949e" font-size="10">PC + 4</text>
+
+  <!-- Instr out to IF/ID -->
+  <line x1="230" y1="315" x2="250" y2="315" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="238" y="308" fill="#58a6ff" font-size="9" text-anchor="end">instr</text>
+
+
+  <!-- ==================== STAGE 2: DECODE ==================== -->
+  <!-- Control Unit -->
+  <rect x="295" y="140" width="100" height="95" rx="6" fill="#161b22" stroke="#bc8cff" stroke-width="1.8"/>
+  <text x="345" y="175" fill="#f0f6fc" font-size="12" font-weight="700" text-anchor="middle">Control</text>
+  <text x="345" y="192" fill="#f0f6fc" font-size="12" font-weight="700" text-anchor="middle">Decoder</text>
+  <text x="345" y="212" fill="#bc8cff" font-size="9" text-anchor="middle">Opcode / Funct</text>
+
+  <!-- Register File -->
+  <rect x="305" y="260" width="125" height="180" rx="6" fill="#161b22" stroke="#bc8cff" stroke-width="1.8"/>
+  <text x="367" y="285" fill="#f0f6fc" font-size="13" font-weight="700" text-anchor="middle">Register File</text>
+  <text x="367" y="302" fill="#8b949e" font-size="10" text-anchor="middle">32 x 32-Bit Dual-Read</text>
+  <text x="315" y="325" fill="#bc8cff" font-size="10">A1 (rs1)</text>
+  <text x="315" y="360" fill="#bc8cff" font-size="10">A2 (rs2)</text>
+  <text x="315" y="400" fill="#f778ba" font-size="10">A3 (rd)</text>
+  <text x="315" y="425" fill="#f778ba" font-size="10">WD3</text>
+  <text x="420" y="325" fill="#bc8cff" font-size="10" text-anchor="end">RD1</text>
+  <text x="420" y="375" fill="#bc8cff" font-size="10" text-anchor="end">RD2</text>
+
+  <!-- Immediate Generator -->
+  <rect x="320" y="465" width="95" height="45" rx="6" fill="#161b22" stroke="#bc8cff" stroke-width="1.5"/>
+  <text x="367" y="492" fill="#f0f6fc" font-size="11" font-weight="700" text-anchor="middle">Imm Gen</text>
+
+  <!-- Hazard Detection Unit -->
+  <rect x="295" y="530" width="145" height="75" rx="6" fill="#1c1917" stroke="#f85149" stroke-width="1.8"/>
+  <text x="367" y="555" fill="#f85149" font-size="12" font-weight="700" text-anchor="middle">Hazard Unit</text>
+  <text x="367" y="572" fill="#8b949e" font-size="10" text-anchor="middle">RAW &amp; Load-Use</text>
+  <text x="367" y="590" fill="#f85149" font-size="9" text-anchor="middle">Stall &amp; Bubble Gen</text>
+
+  <!-- ID Wiring -->
+  <!-- Instr fields from IF/ID -->
+  <line x1="275" y1="180" x2="295" y2="180" stroke="#bc8cff" stroke-width="2" marker-end="url(#arrow-purple)"/>
+  <path d="M 275" y1="315" x2="290" y2="315" stroke="#bc8cff" stroke-width="2"/>
+  <!-- to A1 -->
+  <path d="M 290 315 L 290 322 L 305 322" fill="none" stroke="#bc8cff" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+  <!-- to A2 -->
+  <path d="M 290 315 L 290 357 L 305 357" fill="none" stroke="#bc8cff" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+  <!-- to Imm -->
+  <path d="M 285 315 L 285 487 L 320 487" fill="none" stroke="#bc8cff" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+  <!-- to Hazard unit -->
+  <path d="M 280 315 L 280 565 L 295 565" fill="none" stroke="#bc8cff" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+  <!-- Pass rd to ID/EX -->
+  <path d="M 290 315 L 290 250 L 540 250" fill="none" stroke="#bc8cff" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+  <text x="470" y="245" fill="#8b949e" font-size="9">rd [4:0]</text>
+
+  <!-- Control lines to ID/EX -->
+  <path d="M 395 170 L 540 170" fill="none" stroke="#bc8cff" stroke-width="2" marker-end="url(#arrow-purple)"/>
+  <text x="460" y="165" fill="#bc8cff" font-size="9">Control Bus (ALUOp, RegWr, MemRd/Wr, ALUSrc)</text>
+
+  <!-- RD1, RD2, Imm to ID/EX -->
+  <line x1="430" y1="322" x2="540" y2="322" stroke="#bc8cff" stroke-width="2" marker-end="url(#arrow-purple)"/>
+  <text x="480" y="316" fill="#8b949e" font-size="9">rdata1 [31:0]</text>
+  <line x1="430" y1="372" x2="540" y2="372" stroke="#bc8cff" stroke-width="2" marker-end="url(#arrow-purple)"/>
+  <text x="480" y="366" fill="#8b949e" font-size="9">rdata2 [31:0]</text>
+  <line x1="415" y1="487" x2="540" y2="487" stroke="#bc8cff" stroke-width="2" marker-end="url(#arrow-purple)"/>
+  <text x="480" y="481" fill="#8b949e" font-size="9">imm [31:0]</text>
+
+  <!-- Pass rs1, rs2 to ID/EX for forwarding comparisons -->
+  <path d="M 430 420 L 540 420" fill="none" stroke="#bc8cff" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#arrow-purple)"/>
+  <text x="480" y="414" fill="#8b949e" font-size="9">rs1, rs2 to EX</text>
+
+  <!-- Hazard Unit outputs -->
+  <path d="M 295 550 L 77 550 L 77 360" fill="none" stroke="#f85149" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrow-red)"/>
+  <path d="M 295 570 L 262 570 L 262 600" fill="none" stroke="#f85149" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <path d="M 440 570 L 552 570 L 552 600" fill="none" stroke="#f85149" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <text x="140" y="542" fill="#f85149" font-size="9">pc_write freeze</text>
+  <text x="470" y="563" fill="#f85149" font-size="9">id_ex_flush bubble</text>
+
+
+  <!-- ==================== STAGE 3: EXECUTE ==================== -->
+  <!-- Forwarding Mux A (3:1) -->
+  <rect x="585" y="275" width="30" height="75" rx="4" fill="#161b22" stroke="#3fb950" stroke-width="1.8"/>
+  <text x="600" y="315" fill="#3fb950" font-size="9" font-weight="700" text-anchor="middle">MUX A</text>
+  <text x="590" y="290" fill="#8b949e" font-size="8">00</text>
+  <text x="590" y="315" fill="#8b949e" font-size="8">10</text>
+  <text x="590" y="340" fill="#8b949e" font-size="8">01</text>
+
+  <!-- Forwarding Mux B (3:1) -->
+  <rect x="585" y="375" width="30" height="75" rx="4" fill="#161b22" stroke="#3fb950" stroke-width="1.8"/>
+  <text x="600" y="415" fill="#3fb950" font-size="9" font-weight="700" text-anchor="middle">MUX B</text>
+  <text x="590" y="390" fill="#8b949e" font-size="8">00</text>
+  <text x="590" y="415" fill="#8b949e" font-size="8">10</text>
+  <text x="590" y="440" fill="#8b949e" font-size="8">01</text>
+
+  <!-- ALUSrc Mux (2:1) -->
+  <rect x="660" y="395" width="25" height="55" rx="4" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="672" y="425" fill="#3fb950" font-size="8" font-weight="700" text-anchor="middle">SRC</text>
+
+  <!-- ALU Shape -->
+  <polygon points="720,280 770,315 770,355 745,370 770,385 770,425 720,460 720,390 735,370 720,350" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+  <text x="745" y="365" fill="#3fb950" font-size="14" font-weight="700" text-anchor="middle">ALU</text>
+  <text x="745" y="385" fill="#8b949e" font-size="9" text-anchor="middle">32-Bit</text>
+
+  <!-- Forwarding Unit -->
+  <rect x="620" y="530" width="165" height="75" rx="6" fill="#161b22" stroke="#39c5cf" stroke-width="1.8"/>
+  <text x="702" y="555" fill="#39c5cf" font-size="12" font-weight="700" text-anchor="middle">Forwarding Unit</text>
+  <text x="702" y="572" fill="#8b949e" font-size="10" text-anchor="middle">RAW Dependency Bypass</text>
+  <text x="702" y="590" fill="#39c5cf" font-size="9" text-anchor="middle">EX/MEM &amp; MEM/WB to EX</text>
+
+  <!-- EX Wiring -->
+  <!-- ID/EX to MUX A & B -->
+  <line x1="565" y1="290" x2="585" y2="290" stroke="#3fb950" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <line x1="565" y1="390" x2="585" y2="390" stroke="#3fb950" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+  <!-- Mux A to ALU SrcA -->
+  <line x1="615" y1="315" x2="720" y2="315" stroke="#3fb950" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <text x="655" y="308" fill="#8b949e" font-size="9">SrcA</text>
+
+  <!-- Mux B to ALUSrc Mux and EX/MEM (write data) -->
+  <line x1="615" y1="410" x2="660" y2="410" stroke="#3fb950" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <path d="M 640 410 L 640 480 L 830 480" fill="none" stroke="#3fb950" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <text x="670" y="475" fill="#8b949e" font-size="9">write_data to MEM</text>
+
+  <!-- Imm to ALUSrc Mux -->
+  <path d="M 565" y1="487" x2="645" y2="487" stroke="#3fb950" stroke-width="1.8"/>
+  <path d="M 565 487 L 650 487 L 650 435 L 660 435" fill="none" stroke="#3fb950" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+
+  <!-- ALUSrc Mux to ALU SrcB -->
+  <line x1="685" y1="420" x2="720" y2="420" stroke="#3fb950" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <text x="702" y="413" fill="#8b949e" font-size="9">SrcB</text>
+
+  <!-- ALU Result to EX/MEM -->
+  <line x1="770" y1="370" x2="830" y2="370" stroke="#3fb950" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+  <text x="800" y="362" fill="#3fb950" font-size="10" font-weight="700">Result</text>
+
+  <!-- ALU Control from ID/EX -->
+  <path d="M 565 170 L 745 170 L 745 280" fill="none" stroke="#3fb950" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <text x="640" y="163" fill="#3fb950" font-size="9">ALUControl [2:0]</text>
+
+  <!-- Forwarding select lines -->
+  <path d="M 660 530 L 600 530 L 600 350" fill="none" stroke="#39c5cf" stroke-width="1.6" stroke-dasharray="3 3" marker-end="url(#arrow-cyan)"/>
+  <path d="M 680 530 L 610 530 L 610 450" fill="none" stroke="#39c5cf" stroke-width="1.6" stroke-dasharray="3 3" marker-end="url(#arrow-cyan)"/>
+  <text x="605" y="520" fill="#39c5cf" font-size="9">forward_a / b</text>
+
+
+  <!-- ==================== STAGE 4: MEMORY ==================== -->
+  <!-- Data Memory -->
+  <rect x="895" y="290" width="130" height="150" rx="6" fill="#161b22" stroke="#d29922" stroke-width="1.8"/>
+  <text x="960" y="325" fill="#f0f6fc" font-size="13" font-weight="700" text-anchor="middle">Data Memory</text>
+  <text x="960" y="342" fill="#8b949e" font-size="10" text-anchor="middle">Synchronous RAM</text>
+  <text x="905" y="375" fill="#d29922" font-size="10">Address</text>
+  <text x="905" y="420" fill="#d29922" font-size="10">Write Data</text>
+  <text x="1015" y="375" fill="#d29922" font-size="10" text-anchor="end">Read Data</text>
+
+  <!-- MEM Wiring -->
+  <!-- Address in -->
+  <line x1="855" y1="370" x2="895" y2="370" stroke="#d29922" stroke-width="2" marker-end="url(#arrow-amber)"/>
+  <!-- Write data in -->
+  <path d="M 855 480 L 875 480 L 875 415 L 895 415" fill="none" stroke="#d29922" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+  <!-- Bypass ALU result past memory to MEM/WB -->
+  <path d="M 875 370 L 875 250 L 1070 250" fill="none" stroke="#d29922" stroke-width="2" marker-end="url(#arrow-amber)"/>
+  <text x="980" y="243" fill="#8b949e" font-size="9">ALU result bypass</text>
+  <!-- Read data out to MEM/WB -->
+  <line x1="1025" y1="370" x2="1070" y2="370" stroke="#d29922" stroke-width="2" marker-end="url(#arrow-amber)"/>
+
+
+  <!-- ==================== STAGE 5: WRITEBACK ==================== -->
+  <!-- Writeback Mux (2:1) -->
+  <rect x="1135" y="280" width="30" height="110" rx="4" fill="#161b22" stroke="#f778ba" stroke-width="1.8"/>
+  <text x="1150" y="335" fill="#f778ba" font-size="9" font-weight="700" text-anchor="middle">WB MUX</text>
+  <text x="1140" y="300" fill="#8b949e" font-size="8">0 (ALU)</text>
+  <text x="1140" y="375" fill="#8b949e" font-size="8">1 (MEM)</text>
+
+  <!-- WB Wiring -->
+  <path d="M 1095 250 L 1115 250 L 1115 295 L 1135 295" fill="none" stroke="#f778ba" stroke-width="2" marker-end="url(#arrow-pink)"/>
+  <line x1="1095" y1="370" x2="1135" y2="370" stroke="#f778ba" stroke-width="2" marker-end="url(#arrow-pink)"/>
+
+  <!-- WB Mux Out -->
+  <line x1="1165" y1="335" x2="1230" y2="335" stroke="#f778ba" stroke-width="2.5"/>
+  <text x="1195" y="325" fill="#f778ba" font-size="10" font-weight="700">wb_data [31:0]</text>
+
+  <!-- ==================== FEEDBACK LOOPS ==================== -->
+  <!-- 1. EX/MEM Forwarding Loop back to EX Forwarding Unit & Muxes -->
+  <path d="M 855 350 L 865 350 L 865 635 L 575 635 L 575 315 L 585 315" fill="none" stroke="#39c5cf" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrow-cyan)"/>
+  <path d="M 575 415 L 585 415" fill="none" stroke="#39c5cf" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrow-cyan)"/>
+  <text x="740" y="628" fill="#39c5cf" font-size="10" font-weight="600">EX Hazard Forwarding Path (EX/MEM to ALU Inputs)</text>
+
+  <!-- 2. MEM/WB Forwarding Loop back to EX Forwarding Unit & Muxes -->
+  <path d="M 1230 335 L 1230 660 L 560 660 L 560 340 L 585 340" fill="none" stroke="#f778ba" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrow-pink)"/>
+  <path d="M 560 440 L 585 440" fill="none" stroke="#f778ba" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrow-pink)"/>
+  <text x="910" y="653" fill="#f778ba" font-size="10" font-weight="600">MEM Hazard Forwarding Path (MEM/WB to ALU Inputs)</text>
+
+  <!-- 3. WB Data & RegWrite back to Register File in Decode -->
+  <path d="M 1230 335 L 1245 335 L 1245 680 L 290 680 L 290 425 L 305 425" fill="none" stroke="#f778ba" stroke-width="2" marker-end="url(#arrow-pink)"/>
+  <!-- rd address back to A3 -->
+  <path d="M 1095 210 L 1260 210 L 1260 700 L 275 700 L 275 400 L 305 400" fill="none" stroke="#f778ba" stroke-width="1.5" stroke-dasharray="4 2" marker-end="url(#arrow-pink)"/>
+  <text x="350" y="693" fill="#f778ba" font-size="10" font-weight="600">Architectural Commit: Synchronous Writeback Bus (WD3, A3, WE3)</text>
+
+  <!-- Load-Use Hazard feedback from EX/MEM to Hazard Unit -->
+  <path d="M 565 210 L 500 210 L 500 545 L 440 545" fill="none" stroke="#f85149" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#arrow-red)"/>
+  <text x="510" y="380" fill="#f85149" font-size="8" transform="rotate(-90 510 380)">id_ex_mem_read &amp; rd</text>
+
+  <!-- Legend Box -->
+  <rect x="45" y="620" width="200" height="70" rx="6" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="55" y="635" fill="#f0f6fc" font-size="10" font-weight="700">LEGEND</text>
+  <line x1="55" y1="648" x2="85" y2="648" stroke="#58a6ff" stroke-width="2"/>
+  <text x="92" y="651" fill="#8b949e" font-size="9">Primary Datapath Bus</text>
+  <line x1="55" y1="662" x2="85" y2="662" stroke="#39c5cf" stroke-width="1.8" stroke-dasharray="4 2"/>
+  <text x="92" y="665" fill="#8b949e" font-size="9">EX/MEM Forwarding</text>
+  <line x1="55" y1="676" x2="85" y2="676" stroke="#f85149" stroke-width="1.8" stroke-dasharray="4 2"/>
+  <text x="92" y="679" fill="#8b949e" font-size="9">Hazard Stall / Flush</text>
+</svg>
