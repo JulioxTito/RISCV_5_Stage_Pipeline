@@ -104,12 +104,11 @@ graph LR
 When an instruction in the `EX` stage requires an operand being calculated by an instruction currently in the `MEM` or `WB` stage, the **Forwarding Unit** (`forwarding_unit.sv`) detects the dependency and routes the data directly to the ALU inputs, avoiding pipeline stalls.
 
 **Forwarding Priority Arbitration:**
-* **EX Hazard (Priority 1):** If the instruction in `EX/MEM` writes to `rd`, and `rd != 0`, and `rd == ID/EX.rs`:
-  $$\text{Forward} = 2'b10 \quad (\text{Select } EX/MEM \text{ result})$$
-* **MEM Hazard (Priority 2):** If the instruction in `MEM/WB` writes to `rd`, and `rd != 0`, and `rd == ID/EX.rs`, **AND** the EX hazard condition is not met:
-  $$\text{Forward} = 2'b01 \quad (\text{Select } MEM/WB \text{ writeback data})$$
-* **No Hazard:** 
-  $$\text{Forward} = 2'b00 \quad (\text{Select Register File read operand } rdata)$$
+| Hazard Condition | Priority | Detection Logic | Forward Select | Datapath Action |
+| :--- | :---: | :--- | :---: | :--- |
+| **EX Hazard** | Priority 1 | `EX/MEM.RegWrite && (EX/MEM.rd != 0) && (EX/MEM.rd == ID/EX.rs)` | `2'b10` | Bypass latest ALU result directly from `EX/MEM` |
+| **MEM Hazard** | Priority 2 | `MEM/WB.RegWrite && (MEM/WB.rd != 0) && (MEM/WB.rd == ID/EX.rs)` | `2'b01` | Bypass writeback data from `MEM/WB` stage |
+| **No Hazard** | Default | No active RAW dependency detected on source register `rs` | `2'b00` | Select normal Register File read operand (`rdata`) |
 
 ```verilog
 // Forward A Selection (stage_execute.sv)
