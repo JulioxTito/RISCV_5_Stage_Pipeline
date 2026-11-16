@@ -155,11 +155,9 @@ The simulation waveform below illustrates execution through back-to-back depende
 
 The test program evaluates three sequential instructions designed with heavy Read-After-Write (RAW) dependencies:
 
-$$\begin{aligned}
-\text{Instr 0: } & \texttt{ADD R1, R2, R5} & \longrightarrow & \quad R[1] = 2 + 5 = 7 \\
-\text{Instr 1: } & \texttt{SUB R4, R1, R3} & \longrightarrow & \quad R[4] = 7 - 3 = 4 \quad (\text{Requires } R1 \text{ forwarded from Instr 0}) \\
-\text{Instr 2: } & \texttt{ADD R6, R4, R1} & \longrightarrow & \quad R[6] = 4 + 7 = 11 \quad (\text{Requires } R4 \text{ from Instr 1 \& } R1 \text{ from Instr 0})
-\end{aligned}$$
+* **Instr 0:** `ADD R1, R2, R5` $\longrightarrow R[1] = 2 + 5 = 7$ *(Target: `R1`)*
+* **Instr 1:** `SUB R4, R1, R3` $\longrightarrow R[4] = 7 - 3 = 4$ *(Requires `R1` forwarded from Instr 0)*
+* **Instr 2:** `ADD R6, R4, R1` $\longrightarrow R[6] = 4 + 7 = 11$ *(Requires dual forward: `R4` from Instr 1 and `R1` from Instr 0)*
 
 | Cycle | Time (ns) | IF Stage | ID Stage | EX Stage | MEM Stage | WB Stage | Forwarding Triggered |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
