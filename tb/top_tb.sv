@@ -46,4 +46,38 @@ module top_tb;
 
         $finish;
     end
+
+    // Self-checking pipeline invariants (ModelSim Starter Edition compatible)
+    logic [31:0] prev_pc;
+    logic        prev_stall;
+
+    always @(posedge clk) begin
+        if (rst) begin
+            prev_pc    <= 32'd0;
+            prev_stall <= 1'b0;
+        end else begin
+            // 1. Mutual exclusion: never read and write data memory in the same cycle
+            if ((dut.id_mem_read && dut.id_mem_write) ||
+                (dut.ex_mem_read && dut.ex_mem_write) ||
+                (dut.mem_read_m  && dut.mem_write_m)) begin
+                $error("INVARIANT FAIL [%0t]: mem_read and mem_write both asserted", $time);
+            end
+
+            // 2. Stall hold: if PC was stalled on the previous cycle, PC must hold its value
+            if (prev_stall && (dut.if_pc !== prev_pc)) begin
+                $error("INVARIANT FAIL [%0t]: PC changed during stall (prev=%h, curr=%h)",
+                       $time, prev_pc, dut.if_pc);
+            end
+
+            // 3. No X/Z on control signals during active execution
+            if ($isunknown({dut.id_reg_write,  dut.id_mem_read,  dut.id_mem_write,
+                            dut.ex_reg_write,  dut.ex_mem_read,  dut.ex_mem_write,
+                            dut.mem_reg_write, dut.mem_read_m,   dut.mem_write_m})) begin
+                $error("INVARIANT FAIL [%0t]: Unknown (X/Z) detected on control signals", $time);
+            end
+
+            prev_pc    <= dut.if_pc;
+            prev_stall <= !dut.pc_write;
+        end
+    end
 endmodule
