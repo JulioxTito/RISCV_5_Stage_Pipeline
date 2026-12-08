@@ -44,18 +44,33 @@ module top_tb;
         else
             $display("TEST FAILED");
 
+        $display("COVERAGE: fwd_a_ex=%0d fwd_a_mem=%0d fwd_b_ex=%0d fwd_b_mem=%0d hazard_stall=%0d",
+                 cov_fwd_a_ex, cov_fwd_a_mem, cov_fwd_b_ex, cov_fwd_b_mem, cov_hazard_stall);
+
         $finish;
     end
 
-    // Self-checking pipeline invariants (ModelSim Starter Edition compatible)
+    // Self-checking pipeline invariants & coverage counters (ModelSim Starter Edition compatible)
     logic [31:0] prev_pc;
     logic        prev_stall;
+    int          cov_fwd_a_ex, cov_fwd_a_mem, cov_fwd_b_ex, cov_fwd_b_mem, cov_hazard_stall;
 
     always @(posedge clk) begin
         if (rst) begin
-            prev_pc    <= 32'd0;
-            prev_stall <= 1'b0;
+            prev_pc          <= 32'd0;
+            prev_stall       <= 1'b0;
+            cov_fwd_a_ex     <= 0;
+            cov_fwd_a_mem    <= 0;
+            cov_fwd_b_ex     <= 0;
+            cov_fwd_b_mem    <= 0;
+            cov_hazard_stall <= 0;
         end else begin
+            // Functional coverage counters for forwarding and hazard paths
+            if (dut.forward_a == 2'b10) cov_fwd_a_ex     <= cov_fwd_a_ex + 1;
+            if (dut.forward_a == 2'b01) cov_fwd_a_mem    <= cov_fwd_a_mem + 1;
+            if (dut.forward_b == 2'b10) cov_fwd_b_ex     <= cov_fwd_b_ex + 1;
+            if (dut.forward_b == 2'b01) cov_fwd_b_mem    <= cov_fwd_b_mem + 1;
+            if (!dut.pc_write)          cov_hazard_stall <= cov_hazard_stall + 1;
             // 1. Mutual exclusion: never read and write data memory in the same cycle
             if ((dut.id_mem_read && dut.id_mem_write) ||
                 (dut.ex_mem_read && dut.ex_mem_write) ||
